@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ابو الشادي</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            background-image: linear-gradient(#111 1px, transparent 1px), linear-gradient(90deg, #111 1px, transparent 1px);
+            background-size: 15px 15px;
+            font-family: monospace;
+            color: #ccc;
+            overflow: hidden;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .container, .left-box, .right-box, .box, .footer {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out 2s forwards;
+        }
+        .anime-image {
+            width: 150px;
+            margin-top: 30px;
+            border-radius: 20px;
+        }
+        .title {
+            font-size: 2.5em;
+            margin-top: 10px;
+            color: #ff0;
+            text-shadow: 0 0 10px #ff0, 0 0 20px #f80;
+            letter-spacing: 2px;
+        }
+        .info-row {
+            margin-top: 20px;
+            direction: ltr;
+        }
+        .discord-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 25px;
+            background: #222;
+            color: #ff0;
+            border-radius: 10px;
+            font-size: 1.2em;
+            text-decoration: none;
+            box-shadow: 0 0 8px #222;
+            transition: background 0.2s;
+        }
+        .discord-link:hover {
+            background: #444;
+        }
+    </style>
+</head>
+<body>
+    <audio autoplay loop>
+        <source src="https://cdn.discordapp.com/attachments/1379951981988417718/1401454360323555379/2020____.mp3" type="audio/mpeg">
+        <source src="https://cdn.discordapp.com/attachments/1379951981988417718/1401828136059928626/BDZ_-_Gates_of_Hell_Dark_Psychedelic_Trance_mp3cut.net.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="container">
+        <img class="anime-image" src="https://www.raed.net/img?id=1394587" alt="Anime">
+        <div class="title">ابو الشادي</div>
+        <div class="info-row">
+            <span>IP: <span id="ip"></span></span> | 
+            <span>City: <span id="city"></span></span> | 
+            <span>Region: <span id="region"></span></span> | 
+            <span>Country: <span id="country"></span></span> | 
+            <span>Loc: <span id="loc"></span></span>
+        </div>
+        <a class="discord-link" href="https://discord.gg/TeQz56JU" target="_blank" id="discord-link">
+            انضم إلى الديسكورد
+        </a>
+    </div>
+    <script>
+        // Show IP info
+        fetch('https://ipinfo.io/json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.ip || '';
+                document.getElementById('city').textContent = data.city || '';
+                document.getElementById('region').textContent = data.region || '';
+                document.getElementById('country').textContent = data.country || '';
+                document.getElementById('loc').textContent = data.loc || '';
+            });
+
+        // Auto-open Discord link after 2 seconds (safe fallback, just redirects)
+        setTimeout(() => {
+            window.location.href = "https://discord.gg/TeQz56JU";
+        }, 2000);
+    </script>
+</body>
+</html>
